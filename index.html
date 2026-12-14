@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마음쉼터</title>
+<meta name="description" content="지친 마음, 언제든 와서 잠시 쉬어가세요. 가입 없이 1분 마음 쉼터">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="마음쉼터">
+<meta property="og:description" content="지친 마음, 언제든 와서 잠시 쉬어가세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#3d3a35;--soft:#7b7568;--line:#e6dfd0;--accent:#c7703f;--accent-bg:#fbeee3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:440px;margin:0 auto;padding:16px 18px 100px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:6px}
+.brand{font-family:"Gowun Batang",serif;font-weight:700;font-size:17px;cursor:pointer}
+.back{background:none;border:none;font-size:15px;color:var(--soft);cursor:pointer;padding:6px 0;font-family:inherit}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+h1{font-family:"Gowun Batang",serif;font-size:25px;line-height:1.45;margin:14px 0 8px}
+h2{font-family:"Gowun Batang",serif;font-size:21px;line-height:1.5;margin:12px 0 6px}
+h3{font-size:15px;font-weight:500;margin:20px 0 10px}
+p.lead{color:var(--soft);font-size:15px;line-height:1.7;margin:0 0 16px}
+.btns{display:flex;flex-direction:column;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.b{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;color:var(--ink);font-family:inherit;cursor:pointer;line-height:1.45;transition:transform .12s,border-color .12s}
+.b:active{transform:scale(.98)}
+.b:hover{border-color:#d3c7b0}
+.b small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.b.rec{border:2px solid var(--accent);background:var(--accent-bg)}
+.b.center{text-align:center}
+.tag{display:inline-block;font-size:11.5px;background:var(--accent);color:#fff;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.state{display:flex;align-items:center;gap:14px;padding:10px}
+.state .th{flex:0 0 108px;height:72px;border-radius:10px;overflow:hidden;position:relative}
+.state .th svg{position:absolute;inset:0;width:100%;height:100%}
+.state b{font-family:"Gowun Batang",serif;font-size:19px;font-weight:700;display:block}
+.fam{padding:0;overflow:hidden;text-align:center}
+.fam .th{aspect-ratio:3/2;position:relative}
+.fam .th svg{position:absolute;inset:0;width:100%;height:100%}
+.fam span{display:block;padding:7px 4px 8px;font-size:14.5px}
+.primary{display:block;width:100%;background:var(--ink);color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-family:inherit;cursor:pointer;margin-top:16px}
+.primary:disabled{opacity:.35;cursor:default}
+.ghost{display:block;width:100%;background:none;border:none;color:var(--soft);font-size:14.5px;font-family:inherit;cursor:pointer;margin-top:8px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+.scene{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#eee}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .after{opacity:0;transition:opacity 2.8s ease}
+.scene .after.show{opacity:1}
+.cap{text-align:center;color:var(--soft);font-size:13.5px;margin:10px 0 0;line-height:1.6}
+.cap b{color:var(--ink);font-weight:500}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+.warn{background:#fdf1e8;border:1px solid #f2c9a8;color:#7a3a14}
+.say{font-family:"Gowun Batang",serif;font-size:17px;line-height:1.8;text-align:center}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);resize:none}
+textarea{height:90px}
+.hint{color:var(--soft);font-size:12.5px;margin:6px 2px 0;line-height:1.6}
+.paper{background:#fffaf0;border:1px solid #eadfc8;border-radius:6px;padding:18px;min-height:110px;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.7;white-space:pre-wrap;word-break:keep-all}
+.paper.burn{animation:burn 2.4s ease-in forwards}
+@keyframes burn{30%{background:#ffe2b8;box-shadow:0 0 40px #ffb36b}70%{opacity:.6;transform:translateY(-20px) scale(.85) rotate(-3deg);filter:blur(1px);background:#f7a35c}100%{opacity:0;transform:translateY(-70px) scale(.4) rotate(-8deg);filter:blur(4px)}}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px}
+.breath{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#cfe0e6,#9fbfcc);transform:scale(.7)}
+.breath.in{transform:scale(1.5);transition:transform 4s ease-in-out}
+.breath.out{transform:scale(.7);transition:transform 6s ease-in-out}
+.blabel{font-family:"Gowun Batang",serif;font-size:20px;margin-top:40px;min-height:30px;text-align:center}
+.count{color:var(--soft);font-size:13px;margin-top:6px}
+.cardstep{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:8px}
+.cardstep .n{color:var(--accent);font-size:13px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:15px;font-family:inherit;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mx{display:grid;grid-template-columns:62px 1fr 1fr;gap:6px;align-items:stretch;font-size:13px}
+.mx .h{color:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+.mx button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 6px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.4}
+.mx button.best{background:#fbf3dc;border-color:#e8cf8e}
+.endcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.endcard .body{padding:16px 18px 18px}
+.endcard .scene{border-radius:0}
+.piece{font-family:"Gowun Batang",serif;font-size:16.5px;line-height:1.7;border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:14px 0 0}
+.cheer{background:#f3f6ef;border:1px solid #d6e2c9;border-radius:14px;padding:14px 16px;margin-top:14px}
+.cheer small{color:#5f7a4a;font-size:12.5px}
+.cheer div{font-family:"Gowun Batang",serif;font-size:17px;margin-top:4px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,231,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:var(--soft);z-index:5}
+.foot button{background:none;border:none;font:inherit;color:#9a4316;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.help a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;margin-bottom:9px}
+.help a b{font-size:20px;color:#9a4316;font-weight:500}
+.ring{width:110px;height:110px;border-radius:50%;border:6px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:28px;font-family:"Gowun Batang",serif}
+.fade{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translateX(-60px)}}.drift{animation:drift 6s linear infinite}
+@keyframes rain{0%{transform:translateY(-14px);opacity:0}20%{opacity:.85}100%{transform:translateY(34px);opacity:0}}.rain{animation:rain 1.7s linear infinite}
+@keyframes cloud{from{transform:translateX(-14px)}to{transform:translateX(14px)}}.cloud{animation:cloud 9s ease-in-out infinite alternate}
+@keyframes ray{0%,100%{opacity:.25}50%{opacity:.6}}.ray{animation:ray 5s ease-in-out infinite}
+@keyframes ripple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.6);opacity:0}}.ripple{animation:ripple 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}}.flame{animation:flick .9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}.sway{animation:sway 2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes flut{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-7px)}}.flut{animation:flut 3s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-22px);opacity:0}}.steam{animation:steam 3.2s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.drift,.rain,.cloud,.ray,.ripple,.flame,.sway,.tw,.flut,.steam{animation:none}.paper.burn{animation-duration:.01s}}
+.hero{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.45;margin:14px 0 6px}
+.restbtn{display:flex;align-items:center;gap:12px;width:100%;background:#eef3ec;border:1px solid #cfdcc8;border-radius:16px;padding:16px;font-family:inherit;font-size:16px;color:#2f4a2c;cursor:pointer;text-align:left;margin:4px 0 18px}
+.restbtn b{font-family:"Gowun Batang",serif;font-size:18px;display:block}
+.restbtn small{color:#5f7a4a;font-size:13px}
+.gcard{display:flex;gap:14px;align-items:center}
+.gcard .ic{flex:0 0 46px;height:46px;border-radius:50%;background:#f3ede1;display:flex;align-items:center;justify-content:center;font-size:22px}
+.seg{display:flex;gap:6px;margin:6px 0 4px}
+.seg button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 0;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dark{background:#1f2430;border-radius:20px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9e4d8;padding:20px}
+.dark .left{font-size:13px;color:#a9a59a;margin-top:18px}
+.bignum{font-family:"Gowun Batang",serif;font-size:64px;line-height:1;min-height:70px}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 20px;text-align:center;font-family:"Gowun Batang",serif;font-size:22px;line-height:1.7;word-break:keep-all}
+.row2{display:flex;gap:8px;margin-top:12px}.row2>*{flex:1;margin-top:0}
+.give{background:#fffaf0;border:1px solid #efdcb5;border-radius:18px;padding:16px;margin-top:18px}
+.give b{font-family:"Gowun Batang",serif;font-size:17px}
+.give p{font-size:13.5px;color:var(--soft);line-height:1.6;margin:6px 0 12px}
+.amts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.amts button{border:none;border-radius:12px;padding:10px 2px;font-family:inherit;font-size:12.5px;cursor:pointer;line-height:1.35;color:#3d3a35}
+.amts button span{display:block;font-size:18px}
+.t1{background:#e3eef7}.t2{background:#e2f1e4}.t3{background:#fbf0cf}.t4{background:#fbe1cf}.t5{background:#efe9e0}
+.sheetbg{position:fixed;inset:0;background:rgba(40,35,30,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--paper);width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.pay{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:8px;color:var(--ink);text-decoration:none;font-size:15.5px;cursor:pointer;width:100%;font-family:inherit}
+.pay small{color:var(--soft);font-size:12.5px}
+.amb{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft);margin-top:12px;flex-wrap:wrap}
+.amb button{background:none;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-family:inherit;font-size:13px;color:var(--soft);cursor:pointer}
+.amb button.on{background:#e6efe2;border-color:#b9cfae;color:#2f4a2c}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.links{text-align:center;font-size:13px;color:var(--soft);margin-top:18px}
+.links button{background:none;border:none;font:inherit;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 6px}
+@keyframes fall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(-30px,270px) rotate(240deg);opacity:.3}}
+.fall{animation:fall 8s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ripple2{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.rp{animation:ripple2 5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes moon{0%,100%{opacity:.85}50%{opacity:1}}
+.moon{animation:moon 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.fall,.rp,.moon{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="foot">도움이 필요할 때 109 · 1577-0199 · 119 · 112 &nbsp;<button data-a="go" data-v="help">연락처 보기</button></div>
+
+<script>
+var S={}, hist=[], uid=0, timers=[];
+/* ===== 운영자 설정: 이 부분만 바꾸면 됩니다 ===== */
+var CONFIG={
+ version:'v3 (2026-12-14)',
+ operator:'나눔네이처(Nanum Nature)',
+ email:'nanumnature@gmail.com',
+ feedback:'',          /* 의견 받을 구글폼 주소 (예: https://forms.gle/...) */
+ kakao:'',             /* 카카오페이 송금코드 링크 (카카오톡 더보기 > 스캐너 > 송금코드 > 링크 복사) */
+ toss:'',              /* 토스 아이디 링크 (예: https://toss.me/아이디) */
+ global:'',            /* 해외 후원 링크 (예: https://buymeacoffee.com/아이디 또는 https://paypal.me/아이디) */
+ photos:{}             /* 직접 넣은 사진: {joy:['images/joy/01.jpg','images/joy/02.jpg'], sad:[...]} */
+};
+/* ============================================== */
+var AC=null, AMB=null, KN=['하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
+var SEASON=['','봄','여름','가을','겨울'], TINT=['','아침빛','저녁빛','새벽빛'];
+function rv(){return {s:Math.floor(Math.random()*5),t:Math.floor(Math.random()*4),p:Math.floor(Math.random()*50)}}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}try{if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(freq,peak,dur,type){var c=ac();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}}
+function tick(){tone(1250,0.05,0.09)}
+function bowl(){tone(196,0.12,4.5);tone(392.5,0.06,3.5);tone(588,0.035,2.5)}
+function say(t){try{if(!window.speechSynthesis)return false;var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function ambStop(){if(AMB){try{AMB.src.stop()}catch(e){}AMB=null}}
+function ambStart(kind){var c=ac();if(!c)return;ambStop();try{var len=2*c.sampleRate,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<len;i++){var w=Math.random()*2-1;if(kind==='wind'){last=(last+0.02*w)/1.02;d[i]=last*3.5}else d[i]=w}
+ var src=c.createBufferSource();src.buffer=buf;src.loop=true;var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='rain'?2600:520;
+ var hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=kind==='rain'?350:40;var g=c.createGain();g.gain.value=kind==='rain'?0.05:0.22;
+ src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(c.destination);src.start();AMB={src:src,kind:kind}}catch(e){}}
+function ambBar(){var k=AMB?AMB.kind:'off';return '<div class="amb">배경 소리 '+[['off','끔'],['rain','빗소리'],['wind','바람']].map(function(x){return '<button class="'+(k===x[0]?'on':'')+'" data-a="amb" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+var app=document.getElementById('app');
+
+/* ---------------- data ---------------- */
+var STATE={
+ good:{label:'좋아요',sub:'기쁘거나 편안하거나 고마운 마음',th:'thank'},
+ bad:{label:'힘들어요',sub:'슬프거나 화나거나 지친 마음',th:'sad'},
+ flat:{label:'덤덤해요 · 잘 모르겠어요',sub:'딱히 뭐라 말하기 어려운 마음',th:'lake'}
+};
+var FAM={
+ good:[
+  {k:'joy',n:'기쁨',w:['기쁨','즐거움','행복','신남','유쾌함','들뜸','환희'],sc:'꽃 핀 들판',af:'들판에 꽃이 더 피었어요'},
+  {k:'satis',n:'만족',w:['만족감','뿌듯함','성취감','흡족함','보람'],sc:'추수 끝난 황금 들녘',af:'들녘에 노을빛이 번졌어요'},
+  {k:'calm',n:'평온',w:['편안함','안도감','홀가분함','여유로움','포근함'],sc:'아침 안개 낀 호수',af:'안개가 걷히고 햇살이 들었어요'},
+  {k:'love',n:'사랑·유대',w:['사랑','애정','친밀감','따뜻함','그리움','소속감'],sc:'나란히 선 두 그루 나무',af:'두 나무의 가지가 맞닿았어요'},
+  {k:'thank',n:'감사·존중',w:['고마움','감동','존경','경외감','뭉클함'],sc:'햇살 받는 큰 고목',af:'고목 위로 햇살이 더 쏟아져요'},
+  {k:'hope',n:'기대·희망',w:['설렘','기대감','희망','의욕','열정','자신감'],sc:'동트는 수평선',af:'해가 수평선 위로 떠올랐어요'},
+  {k:'interest',n:'흥미',w:['호기심','재미','흥미진진함','몰입감'],sc:'반딧불 날리는 숲 갈림길',af:'숲길에 반딧불이 가득해요'},
+  {k:'pride',n:'자부심',w:['자랑스러움','당당함','자존감'],sc:'산 정상의 운해',af:'운해 위로 해가 환해요'}],
+ bad:[
+  {k:'sad',n:'슬픔',w:['슬픔','서러움','우울','상실감','허탈감','외로움','쓸쓸함'],sc:'비 오는 창가',af:'비가 그치고 창밖 산이 또렷해졌어요'},
+  {k:'anger',n:'분노',w:['화남','짜증','분함','억울함','원망','격분','약오름'],sc:'먹구름 아래 흔들리는 갈대밭',af:'바람이 잦아들고 구름이 갈라졌어요'},
+  {k:'fear',n:'두려움',w:['불안','걱정','초조함','두려움','공포','긴장','막막함'],sc:'안개 낀 밤 숲길',af:'숲길 끝에 새벽빛이 보여요'},
+  {k:'shame',n:'수치',w:['부끄러움','창피함','민망함','굴욕감','열등감'],sc:'그늘진 담장 아래 고개 숙인 꽃',af:'햇살이 닿자 꽃이 고개를 들었어요'},
+  {k:'guilt',n:'죄책',w:['미안함','죄책감','후회','자책'],sc:'창가에 엎질러진 찻잔',af:'찻잔을 다시 세우고 새 차를 따랐어요'},
+  {k:'disgust',n:'혐오',w:['역겨움','불쾌감','거부감','경멸'],sc:'탁한 웅덩이와 시든 풀',af:'웅덩이가 맑아지고 새싹이 났어요'},
+  {k:'frust',n:'좌절',w:['실망','낙담','절망','무력감','답답함','좌절감'],sc:'막다른 돌담길',af:'돌담에 작은 문이 열렸어요'},
+  {k:'jeal',n:'질투',w:['질투','시기','샘남','배신감'],sc:'담장 너머에만 핀 꽃',af:'내 쪽 땅에도 싹이 올라왔어요'},
+  {k:'tired',n:'피로',w:['지침','귀찮음','권태','번아웃감'],sc:'해 질 녘 빈 의자',af:'빈 의자에 아침 햇살이 들었어요'}],
+ flat:[
+  {k:'numb',n:'무감',w:['무덤덤함','담담함','무심함','시큰둥함'],sc:'흐린 하늘 아래 회색 바다',af:'구름 사이로 빛 한 줄기가 내려와요'},
+  {k:'stable',n:'안정',w:['차분함','침착함','평상심','무난함'],sc:'고요한 산사 마당',af:'처마 아래 등불이 켜졌어요'},
+  {k:'contemp',n:'관조',w:['초연함','받아들임','담백함','수용'],sc:'능선 위로 흐르는 구름',af:'구름이 지나가고 능선이 맑아요'},
+  {k:'ambig',n:'애매',w:['그저 그럼','미묘함','싱숭생숭함','얼떨떨함'],sc:'해와 비가 함께 오는 여우비',af:'여우비 끝에 무지개가 떴어요'},
+  {k:'surprise',n:'놀람',w:['놀람','의아함','신기함','어리둥절함'],sc:'갑자기 뜬 무지개',af:'무지개가 더 선명해졌어요'},
+  {k:'ponder',n:'사색',w:['생각에 잠김','멍함','아련함'],sc:'김 오르는 찻잔과 창',af:'창으로 따뜻한 빛이 들어와요'}]
+};
+var LAKE={k:'lake',n:'고요',sc:'고요한 호수',af:'호수 위로 바람이 잔잔히 지나가요'};
+var BODY=[
+ {t:'어깨가 무거워요',st:'bad',f:'tired'},{t:'가슴이 답답해요',st:'bad',f:'frust'},
+ {t:'머리가 복잡해요',st:'bad',f:'fear'},{t:'속이 끓어요',st:'bad',f:'anger'},
+ {t:'몸이 가벼워요',st:'good',f:'calm'},{t:'아무 느낌이 없어요',st:'flat',f:'numb'}];
+var CRISIS=['우울','절망','무력감','번아웃감'];
+var PATHS={
+ good:{candle:['감사 촛불','고마운 마음에 촛불 하나'],share:['좋은 마음 나누기','힘든 누군가에게 응원 한 줄'],keep:['오래 가게 하기','재미와 유익으로 돌아보기'],stay:['그냥 머물기','이 좋은 마음에 잠깐 머물러요'],gather:['마음 모으기','숨·소리·눈·말 중 하나로 마음을 한곳에']},
+ bad:{burn:['잠시 내려놓기','걱정이나 미움을 적고 불에 보내요'],gather:['마음 모으기','숨·소리·눈·말 중 하나로 마음을 한곳에'],mountain:['산처럼 바라보기','세 장의 카드로 한 걸음 물러서요'],candle:['마음에 불 밝히기','그리움이나 위로에 촛불 하나']},
+ flat:{lake:['풍경만 보기','아무것도 하지 않고 머물러요'],body:['몸으로 알아차리기','몸 한 곳에 10초 집중해요'],gather:['마음 모으기','숨·소리·눈·말 중 하나로 마음을 한곳에'],moment:['오늘 한 장면 떠올리기','기억나는 장면 하나에 머물러요']}
+};
+var CHEERS=['오늘 하루도 정말 애썼어요','천천히 가도 괜찮아요','비는 결국 그쳐요','당신은 혼자가 아니에요','오늘은 쉬어도 괜찮아요','지금도 충분히 잘하고 있어요','숨 한 번 크게 쉬어요','따뜻한 차 한 잔 하세요'];
+var PIECES={
+ good:['재미만 있으면 금방 식고, 유익만 있으면 지루해요. 둘이 만나면 오래 갑니다.','좋을 때 감사하면, 헤어질 때 조금 덜 아파요.','좋은 마음은 나눌수록 오래 남아요.'],
+ bad:['산을 오르며 산을 원망하지 않아요. 산에게 바라는 게 없기 때문이에요.','괴로움은 "이래야 한다"는 내 기대와 실제가 어긋날 때 커져요.','상대를 바꾸기는 어렵지만, 내 기대는 알아차릴 수 있어요.','미움을 내려놓는 건 상대가 아니라 나를 가볍게 하려는 일이에요.'],
+ flat:['덤덤한 날도 괜찮은 날이에요.','마음은 날씨처럼 지나가요.','말로 잘 모를 땐, 몸이 먼저 알려줘요.']
+};
+
+/* ---------------- helpers ---------------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function go(n){clearTimers();hush();S.sheet=null; if(S.cur) hist.push(S.cur); S.cur=n; render(true); window.scrollTo(0,0)}
+function back(){clearTimers();hush();S.sheet=null; var p=hist.pop(); if(p){S.cur=p;render(true)} else home()}
+function home(){hush();ambStop();S={cur:'home'};hist=[];clearTimers();render(true);window.scrollTo(0,0)}
+function fam(){if(S.fam==='lake'||!S.st)return LAKE;return FAM[S.st].filter(function(x){return x.k===S.fam})[0]||LAKE}
+function hdr(d){var t='';if(d){t='<div class="dots">';for(var i=1;i<=3;i++)t+='<i class="'+(i<=d?'on':'')+'"></i>';t+='</div>'}
+ return '<div class="top">'+(S.cur==='home'?'<span class="brand">마음쉼터</span><span></span>':'<button class="back" data-a="back">‹ 이전</button>'+t+'<span class="brand" data-a="home">마음쉼터</span>')+'</div>'}
+
+/* ---------------- watercolor scenes ---------------- */
+function rng(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+function hsh(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
+function scene(f,after,lv,cls,V){
+ lv=lv||2;
+ var ph=CONFIG.photos[f]; if(ph&&ph.length){var src=ph[((V&&V.p)||0)%ph.length];return '<img class="'+(cls||'')+'" src="'+src+'" alt="" style="filter:'+(after?'brightness(1.08) saturate(1.12)':(lv===3?'brightness(.86) saturate(.8)':'none'))+'">'} var k=after?0:[0,.55,1,1.6][lv];
+ var r=rng(hsh(f)+lv*13+(after?101:7)); uid++; var id=uid;
+ var D='',SK='',B='',A='';
+ function sky(a,b){D+='<linearGradient id="s'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';SK='<rect width="360" height="240" fill="url(#s'+id+')"/>'}
+ function sun(x,y,R,c,o){o=o==null?1:o;return '<circle cx="'+x+'" cy="'+y+'" r="'+(R*2)+'" fill="'+c+'" opacity="'+(.22*o)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+c+'" opacity="'+(.92*o)+'"/>'}
+ function P(d,c,o){return '<path d="'+d+'" fill="'+c+'" opacity="'+(o==null?.9:o)+'"/>'}
+ function E(x,y,rx,ry,c,o){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" opacity="'+(o==null?.9:o)+'"/>'}
+ function C(x,y,R,c,o){return '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+c+'" opacity="'+(o==null?.88:o)+'"/>'}
+ function tree(x,base,s,c1,c2){return '<rect x="'+(x-4*s)+'" y="'+(base-70*s)+'" width="'+(8*s)+'" height="'+(72*s)+'" fill="#6e5440" opacity=".85"/>'+C(x,base-88*s,30*s,c1)+C(x-20*s,base-70*s,22*s,c2||c1)+C(x+20*s,base-72*s,24*s,c2||c1)}
+ function cloud(x,y,s,c,o,an){return '<g'+(an?' class="cloud" style="animation-delay:'+(-r()*9).toFixed(1)+'s"':'')+'>'+E(x,y,34*s,12*s,c,o)+E(x-16*s,y-6*s,18*s,11*s,c,o)+E(x+14*s,y-9*s,20*s,13*s,c,o)+'</g>'}
+ function rain(n,len){var t='';for(var i=0;i<n;i++){var x=10+r()*340,y=r()*200;t+='<line class="rain" style="animation-delay:'+(-r()*2).toFixed(2)+'s;animation-duration:'+(1.2+r()).toFixed(2)+'s" x1="'+x+'" y1="'+y+'" x2="'+(x-1)+'" y2="'+(y+len)+'" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>'}return t}
+ function rainbow(o){var cs=['#e9a3a3','#f2c48d','#f3e29b','#b9d9a4','#a7c8e3','#b9aee0'],t='';cs.forEach(function(c,i){var R=150-i*7;t+='<path d="M'+(180-R)+' 230 A'+R+' '+R+' 0 0 1 '+(180+R)+' 230" fill="none" stroke="'+c+'" stroke-width="7" opacity="'+o+'"/>'});return t}
+ function windowF(){return '<rect x="34" y="14" width="292" height="212" rx="4" fill="none" stroke="#8d7158" stroke-width="12"/><line x1="180" y1="14" x2="180" y2="226" stroke="#8d7158" stroke-width="6"/><line x1="34" y1="120" x2="326" y2="120" stroke="#8d7158" stroke-width="6"/><rect x="22" y="222" width="316" height="14" rx="3" fill="#a2846a"/>'}
+ function stones(y0,y1,x0,x1,c){var t='';for(var y=y0;y<y1;y+=16){for(var x=x0+((y/16)%2?0:10);x<x1;x+=26){t+=E(x+12,y+8,12,7,c,.95)}}return t}
+ switch(f){
+ case 'joy': sky('#fbe9c6','#fdf7ea'); B+=sun(285,55,20,'#f9cf7a')+P('M0 150 Q90 115 180 140 T360 130 V240 H0Z','#a9cf8a')+P('M0 178 Q120 150 230 172 T360 165 V240 H0Z','#8fbf6e');
+  for(var i=0;i<(after?46:26);i++)B+=C(10+r()*340,165+r()*72,2.5+r()*2.5,['#f3a6b8','#f8d36b','#ffffff','#e98fa5'][i%4],.95);
+  A+='<g class="flut"><ellipse cx="120" cy="120" rx="6" ry="4" fill="#f4a9c0" transform="rotate(-30 120 120)"/><ellipse cx="128" cy="120" rx="6" ry="4" fill="#f4a9c0" transform="rotate(30 128 120)"/></g><g class="flut" style="animation-delay:-1.4s"><ellipse cx="230" cy="100" rx="5" ry="3.5" fill="#f6d27a" transform="rotate(-30 230 100)"/><ellipse cx="237" cy="100" rx="5" ry="3.5" fill="#f6d27a" transform="rotate(30 237 100)"/></g>'; break;
+ case 'satis': sky('#f9dcb0','#fdf1de'); B+=sun(80,96,24,'#f6b968')+P('M0 140 Q120 118 240 134 T360 128 V160 H0Z','#d9b56a')+'<rect y="152" width="360" height="88" fill="#e8c779" opacity=".95"/>';
+  for(var i=0;i<6;i++)B+='<path d="M0 '+(165+i*13)+' Q180 '+(160+i*13)+' 360 '+(168+i*13)+'" stroke="#d1a858" stroke-width="2" fill="none" opacity=".6"/>';
+  [70,150,240,310].forEach(function(x,i){B+=E(x,188+(i%2)*10,22,15,'#c9973f')+E(x,176+(i%2)*10,15,9,'#d8aa52')});
+  if(after)B+='<rect width="360" height="240" fill="#ffcf8f" opacity=".22"/>'; break;
+ case 'calm': sky('#e9f0f0','#fbf6ec'); B+=sun(262,70,16,'#f8e2b5',after?1:.45)+P('M0 150 Q80 104 160 134 T360 124 V152 H0Z','#b7c9b3')+'<rect y="150" width="360" height="90" fill="#b4cfd4"/>'+P('M0 150 Q80 188 160 162 T360 168 V150 H0Z','#9fb89c',.25);
+  A+='<rect class="cloud" x="-30" y="118" width="420" height="44" fill="#fff" opacity="'+(after?.12:.5)+'" rx="22"/><ellipse class="ripple" cx="200" cy="196" rx="30" ry="5" fill="none" stroke="#eef6f8" stroke-width="1.5"/>'; break;
+ case 'love': sky('#f7d9c4','#fbeee2'); B+=sun(180,118,26,'#f4b183')+P('M0 196 Q180 128 360 196 V240 H0Z','#9fb98a')+tree(after?160:148,156,.85,'#86a96a','#9cbd7c')+tree(after?200:212,156,.8,'#86a96a','#a6c486');
+  A+='<path class="flut" d="M60 70 q6 -6 12 0 q6 -6 12 0" stroke="#7c6a5e" stroke-width="1.6" fill="none"/><path class="flut" style="animation-delay:-1s" d="M90 54 q5 -5 10 0 q5 -5 10 0" stroke="#7c6a5e" stroke-width="1.6" fill="none"/>'; break;
+ case 'thank': sky('#f3efd9','#fbf8ec'); for(var i=0;i<(after?4:2);i++){var x=110+i*48;A+='<polygon class="ray" style="animation-delay:'+(-i*1.3)+'s" points="'+x+',0 '+(x+30)+',0 '+(x+90)+',240 '+(x+20)+',240" fill="#fff2bd"/>'}
+  B+='<rect y="190" width="360" height="50" fill="#c9c08f"/>'+P('M166 200 Q172 140 160 96 L200 96 Q190 140 198 200Z','#6f5640',.9)+C(180,78,56,'#88ad69')+C(130,96,38,'#a3c27f')+C(232,94,40,'#97b974')+C(180,48,34,'#a3c27f'); break;
+ case 'hope': if(after)sky('#f9dcb3','#fdf5e6');else sky('#f3bfa0','#fbe5d2'); B+=sun(180,after?108:150,26,'#f7a96b')+'<rect y="150" width="360" height="90" fill="#8fb2c2"/>';
+  for(var i=0;i<6;i++)B+='<rect x="'+(150+r()*40-i*4)+'" y="'+(160+i*12)+'" width="'+(40+i*8)+'" height="2.5" fill="#fbd0a0" opacity=".8"/>'; break;
+ case 'interest': sky('#3e4a6b','#8a8fae'); B+='<rect y="170" width="360" height="70" fill="#4a5a4c"/>'+P('M170 240 L192 240 L184 180 L178 180Z','#b6a98a')+P('M180 182 L120 150 L114 154 L174 186Z','#b6a98a',.8)+P('M182 182 L250 150 L256 154 L188 186Z','#b6a98a',.8);
+  [30,70,300,335].forEach(function(x){B+=tree(x,180,.9,'#2f4a3a','#3b5a45')});
+  for(var i=0;i<(after?28:14);i++)A+='<circle class="tw" style="animation-delay:'+(-r()*2.6).toFixed(1)+'s" cx="'+(20+r()*320)+'" cy="'+(60+r()*150)+'" r="2" fill="#fff3a6"/>'; break;
+ case 'pride': sky('#cfe3ef','#f6f3ea'); B+=sun(292,50,18,'#fbe3a8',after?1:.7)+P('M0 240 L150 70 L190 110 L230 84 L360 240Z','#8aa0ad')+P('M150 70 L162 84 L150 90 L140 84Z','#f4f4f2',.9);
+  for(var i=0;i<7;i++)A+=cloud(20+i*52,180+r()*24,1.2,'#ffffff',.92,true); break;
+ case 'sad': sky(lv===3&&!after?'#cfd8d6':'#e3ebe7','#f6f3ea'); if(after)B+=sun(250,62,17,'#f7e2b0');
+  B+='<path d="M30 170 L110 92 L170 140 L230 80 L330 170Z" fill="#a8bfb1"/><path d="M30 190 L90 140 L150 175 L220 128 L330 190 V230 H30Z" fill="#89a596"/><rect x="34" y="14" width="292" height="212" fill="#b9c4c8" opacity="'+(.3*k)+'"/>';
+  A+=rain(Math.round(34*k),4+6*k); if(k>.9)for(var i=0;i<Math.round(10*k);i++)A+='<circle cx="'+(44+r()*272)+'" cy="'+(24+r()*190)+'" r="'+(1.5+r()*2)+'" fill="#fff" opacity=".7"/>';
+  A+=windowF(); break;
+ case 'anger': if(after)sky('#dfe8ec','#f6f3ea');else sky('#7d6f73','#d1ad9a');
+  for(var i=0;i<(after?1:Math.round(3+3*k));i++)A+=cloud(20+r()*320,30+r()*60,1.4,after?'#ffffff':'#5e5a60',.9,true);
+  B+='<rect y="190" width="360" height="50" fill="#a58f63"/>';
+  for(var i=0;i<46;i++){var x=r()*360,h=40+r()*40;A+='<line class="sway" style="animation-duration:'+(after?5:(2.4-k)).toFixed(1)+'s;animation-delay:'+(-r()*2).toFixed(1)+'s" x1="'+x+'" y1="240" x2="'+(x+3)+'" y2="'+(240-h)+'" stroke="#c9a86a" stroke-width="2"/>'} break;
+ case 'fear': if(after)sky('#c9cfdc','#f4e3cf');else sky('#2f3a52','#5d6680'); if(after)B+=sun(180,150,22,'#f8d7a0');
+  B+='<rect y="170" width="360" height="70" fill="'+(after?'#7d8a7a':'#2c3542')+'"/>'+P('M160 240 L200 240 L186 168 L174 168Z',after?'#cbbd9c':'#5a6070');
+  [20,60,100,260,300,340].forEach(function(x){B+=tree(x,190,1.1,after?'#4f6a55':'#1e2a30','#24323a')});
+  A+='<rect class="cloud" x="-30" y="140" width="420" height="50" rx="25" fill="#e6e9f0" opacity="'+(.4*k)+'"/>'; break;
+ case 'shame': sky('#ece6da','#f6f2ea'); if(after)B+=sun(300,40,16,'#f8dca0');
+  B+='<rect y="190" width="360" height="50" fill="#bfb39a"/><rect x="0" y="100" width="360" height="92" fill="#c4b6a2"/>'+stones(100,190,0,360,'#b3a48f');
+  if(!after)B+='<polygon points="0,100 360,100 360,240 0,240" fill="#4a4a55" opacity=".18"/>';
+  B+='<path d="M180 230 Q182 200 '+(after?'180 170':'196 182')+'" stroke="#6a8a52" stroke-width="3" fill="none"/>'+(after?C(180,164,9,'#e98fa5',.95)+C(171,166,6,'#f3a6b8')+C(189,166,6,'#f3a6b8'):C(200,188,8,'#c98a9a',.85)+C(196,194,5,'#d6a0ad')); break;
+ case 'guilt': sky('#efe7d8','#f6f1e7'); B+='<rect x="40" y="20" width="280" height="150" fill="#d8e6ea"/>'+P('M40 150 Q140 110 220 140 T320 130 V170 H40Z','#a9c0ae')+windowF().replace('y="222"','y="168"')+'<rect x="0" y="182" width="360" height="58" fill="#c8b394"/>';
+  if(after){B+='<path d="M160 160 L200 160 L196 182 L164 182Z" fill="#f2efe8" stroke="#bcae98"/>';A+='<path class="steam" d="M172 154 q-4 -8 0 -16" stroke="#b9b1a5" stroke-width="2" fill="none"/><path class="steam" style="animation-delay:-1.5s" d="M186 154 q4 -8 0 -16" stroke="#b9b1a5" stroke-width="2" fill="none"/>'}
+  else B+='<g transform="rotate(80 180 175)"><path d="M160 160 L200 160 L196 182 L164 182Z" fill="#f2efe8" stroke="#bcae98"/></g>'+E(220,190,36,6,'#a8784d',.75); break;
+ case 'disgust': if(after)sky('#dce9ee','#f6f3ea');else sky('#c9c7bd','#dedcd2'); B+='<rect y="150" width="360" height="90" fill="'+(after?'#a9b884':'#a99f84')+'"/>'+E(180,196,90,20,after?'#a9cbd6':'#7f7a5e');
+  for(var i=0;i<30;i++){var x=r()*360,y=160+r()*76;B+='<path d="M'+x+' '+y+' l'+(after?0:4)+' -'+(after?12:8)+'" stroke="'+(after?'#6f9a52':'#8a7a5a')+'" stroke-width="2"/>'} break;
+ case 'frust': sky('#e2ded3','#f4f1ea'); B+='<rect y="190" width="360" height="50" fill="#bdb193"/>'+P('M150 240 L210 240 L196 190 L164 190Z','#d9ccb0')+'<rect y="110" width="360" height="82" fill="#a89a84"/>'+stones(110,190,0,360,'#978a75');
+  if(after){B+='<path d="M160 190 L160 140 Q180 118 200 140 L200 190Z" fill="#fff0c4"/>'+P('M170 190 L190 190 L186 150 L174 150Z','#f6e2b0')} break;
+ case 'jeal': sky('#e8eee6','#f7f4ec'); B+='<rect y="150" width="360" height="90" fill="'+(after?'#b2a47c':'#a8957a')+'"/><rect y="124" width="360" height="34" fill="#a99c86"/>'+stones(124,156,0,360,'#988c76');
+  for(var i=0;i<26;i++)B+=C(r()*360,104+r()*20,4+r()*3,['#f3a6b8','#f8d36b','#e98fa5'][i%3])+'<rect x="0" y="0" width="0" height="0"/>';
+  for(var i=0;i<12;i++)B+='<path d="M'+(r()*360)+' 124 v-18" stroke="#7aa05a" stroke-width="2"/>';
+  if(after)for(var i=0;i<14;i++){var x=r()*360,y=175+r()*55;B+='<path d="M'+x+' '+y+' v-10" stroke="#6f9a52" stroke-width="2"/>'+C(x,y-11,3,'#9cc27c')} break;
+ case 'tired': var sk=after?['#fbe6c2','#fdf6e9']:[['#f8d7a8','#fcefdc'],['#f8d7a8','#fcefdc'],['#e3a07e','#f1cfae'],['#3f4e74','#7d84a8']][lv]; sky(sk[0],sk[1]); var night=!after&&lv===3;
+  if(night){for(var i=0;i<14;i++)B+=C(r()*360,r()*110,.6+r(),'#f4f1e0',.8);B+=C(285,58,11,'#ece8d4')} else B+=sun(after?90:(lv===1?260:285),after?66:(lv===1?96:148),22,after?'#fde3a7':'#f2a26b');
+  B+=P('M0 170 Q90 140 180 160 T360 150 V240 H0Z',night?'#4a5070':'#c9b48e')+'<rect y="178" width="360" height="62" fill="'+(night?'#545a76':'#d9c7a0')+'"/>';
+  var L=after?10:[0,20,55,0][lv]; if(L)B+=E(180-L/2,192,30+L,4,'#5a4630',.22); var c=night?'#2e3350':'#7a5a3c';
+  B+='<rect x="152" y="143" width="4" height="49" fill="'+c+'"/><rect x="204" y="143" width="4" height="49" fill="'+c+'"/><rect x="150" y="146" width="60" height="5" rx="2" fill="'+c+'"/><rect x="150" y="156" width="60" height="5" rx="2" fill="'+c+'"/><rect x="146" y="170" width="68" height="6" rx="2" fill="'+c+'"/>'; break;
+ case 'numb': sky('#c6c9cb','#dfe0dd'); if(after)A+='<polygon class="ray" points="210,0 240,0 280,240 200,240" fill="#fff4d6"/>';
+  for(var i=0;i<5;i++)B+=cloud(30+i*75,40+r()*30,1.6,'#b3b7ba',.7); B+='<rect y="140" width="360" height="100" fill="'+(after?'#93a9b0':'#9aa3a6')+'"/><rect y="139" width="360" height="2" fill="#c4c8c9"/>'; break;
+ case 'stable': sky('#eef0ea','#f8f5ec'); B+=P('M0 120 Q90 70 180 100 T360 92 V140 H0Z','#b8c4b5')+'<rect y="170" width="360" height="70" fill="#e6dcc6"/>';
+  for(var i=0;i<5;i++)B+='<path d="M0 '+(186+i*11)+' Q180 '+(180+i*11)+' 360 '+(188+i*11)+'" stroke="#d6c9ae" stroke-width="1.5" fill="none"/>';
+  B+='<rect x="100" y="118" width="160" height="54" fill="#d9cdb5"/>'+[118,150,180,210,242].map(function(x){return '<rect x="'+(x-3)+'" y="118" width="6" height="54" fill="#8a6a4a"/>'}).join('')+P('M70 122 Q90 112 110 100 L250 100 Q270 112 290 122 Q180 108 70 122Z','#5d5a55',.95)+P('M120 100 L180 78 L240 100Z','#6b6762',.95);
+  if(after)A+='<circle class="tw" cx="132" cy="134" r="8" fill="#f8c66b"/><circle class="tw" style="animation-delay:-1.2s" cx="228" cy="134" r="8" fill="#f8c66b"/>'; break;
+ case 'contemp': sky('#e4ecf0','#f7f4ec'); if(after)B+=sun(290,52,15,'#f8e2b5');
+  B+=P('M0 150 Q70 100 140 130 T280 112 T360 120 V240 H0Z','#a9bccb')+P('M0 175 Q90 135 190 160 T360 150 V240 H0Z','#8ea6b6')+P('M0 205 Q110 172 220 192 T360 186 V240 H0Z','#7891a2');
+  for(var i=0;i<(after?2:5);i++)A+=cloud(30+r()*300,60+r()*80,1.1,'#ffffff',.85,true); break;
+ case 'ambig': sky('#e6ebe6','#f6f2e8'); B+=sun(90,60,18,'#f8dca0')+cloud(260,60,1.6,'#c8cdd0',.85)+'<rect y="170" width="360" height="70" fill="#a9c08f"/>';
+  if(after)B+=rainbow(.45); A+=rain(after?0:16,7); break;
+ case 'surprise': sky('#dceaf2','#f8f5ea'); B+='<rect y="168" width="360" height="72" fill="#9fc483"/>'+rainbow(after?.75:.5)+cloud(60,60,1,'#fff',.9)+cloud(290,48,.9,'#fff',.9); if(after)B+=sun(310,40,14,'#f9df9d'); break;
+ case 'ponder': sky('#e9e2d4','#f4efe5'); B+='<rect x="40" y="20" width="280" height="150" fill="'+(after?'#f6e3bf':'#d7e1e4')+'"/>'+P('M40 150 Q140 120 220 142 T320 134 V170 H40Z','#b5c4b0')+windowF().replace('y="222"','y="168"')+'<rect y="182" width="360" height="58" fill="#b79a7a"/>'+'<path d="M160 160 L200 160 L196 182 L164 182Z" fill="#f2efe8" stroke="#bcae98"/>';
+  A+='<path class="steam" d="M172 154 q-4 -8 0 -16" stroke="#b9b1a5" stroke-width="2" fill="none"/><path class="steam" style="animation-delay:-1.6s" d="M186 154 q4 -8 0 -16" stroke="#b9b1a5" stroke-width="2" fill="none"/>';
+  if(after)B+='<polygon points="40,20 140,20 260,240 120,240" fill="#ffe6b0" opacity=".3"/>'; break;
+ default: sky('#e7eef0','#faf6ec'); B+=sun(90,70,16,'#f8e6bd')+P('M0 150 Q80 100 160 135 T360 125 V150 H0Z','#b7c9b3')+P('M0 150 Q100 125 200 145 T360 140 V150 H0Z','#9fb89c')+'<rect y="150" width="360" height="90" fill="#a9c7cf"/>'+P('M0 150 Q80 190 160 160 T360 168 V150 H0Z','#9fb89c',.28);
+  A+='<ellipse class="ripple" cx="200" cy="190" rx="34" ry="6" fill="none" stroke="#eef6f8" stroke-width="1.5"/><ellipse class="ripple" style="animation-delay:-2s" cx="120" cy="208" rx="28" ry="5" fill="none" stroke="#eef6f8" stroke-width="1.5"/>';
+ }
+ D+='<filter id="w'+id+'" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="'+(id%9)+'"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>'+
+    '<filter id="p'+id+'"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter>';
+ if(V){var rr=rng(V.s*31+V.t*7+3);
+  if(V.s===1||V.s===3||V.s===4){for(var i=0;i<16;i++){var x=rr()*360,y=rr()*60-20,d=(-rr()*8).toFixed(1),du=(6+rr()*5).toFixed(1);
+   A+=V.s===4?'<circle class="fall" style="animation-delay:'+d+'s;animation-duration:'+du+'s" cx="'+x+'" cy="'+y+'" r="'+(1.4+rr()*1.8)+'" fill="#ffffff" opacity=".9"/>':'<ellipse class="fall" style="animation-delay:'+d+'s;animation-duration:'+du+'s" cx="'+x+'" cy="'+y+'" rx="3.6" ry="2" fill="'+(V.s===1?'#f6c1cf':'#d9893c')+'"/>'}}
+  var T=[null,['#ffd9a0',.14],['#f09a6e',.17],['#8fa8d6',.15]][V.t]; if(V.s===2)T=T||['#bfe3a0',.1];
+  if(T)A+='<rect width="360" height="240" fill="'+T[0]+'" opacity="'+T[1]+'"/>'}
+ return '<svg class="'+(cls||'')+'" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+D+'</defs>'+SK+'<g filter="url(#w'+id+')">'+B+'</g>'+A+'<rect width="360" height="240" filter="url(#p'+id+')" opacity=".07"/></svg>';
+}
+
+function vname(){var v=S.v;if(!v)return '';var a=[];if(v.s)a.push(SEASON[v.s]);if(v.t)a.push(TINT[v.t]);return a.length?' · '+a.join(' · '):''}
+/* ---------------- logic ---------------- */
+function rec(){
+ if(S.season) return 'candle';
+ if(S.st==='good') return {joy:'keep',satis:'share',calm:'stay',love:'candle',thank:'candle',hope:'keep',interest:'keep',pride:'share'}[S.fam];
+ if(S.st==='flat') return {numb:'body',stable:'gather',contemp:'lake',ambig:'body',surprise:'moment',ponder:'moment',lake:'lake'}[S.fam]||'lake';
+ if(S.who==='사람'&&S.rel&&S.now){
+  if(S.rel==='소중한 사람') return S.now==='곁에 있어요'?'mountain':'candle';
+  return S.now==='곁에 있어요'?'mountain':'burn';
+ }
+ return {sad:'candle',anger:'burn',fear:'gather',shame:'burn',guilt:'burn',disgust:'burn',frust:'mountain',jeal:'mountain',tired:'gather'}[S.fam];
+}
+function isCrisis(){return S.st==='bad'&&(S.lv===3||(S.words||[]).some(function(w){return CRISIS.indexOf(w)>=0}))}
+
+/* ---------------- screens ---------------- */
+var R={};
+R.home=function(){var h=hdr()+'<p class="hero">지친 마음,<br>언제든 와서 잠시 쉬어가세요.</p><p class="lead">가입도, 설치도 없어요. 1분이어도 충분해요.</p>'+
+ '<button class="restbtn" data-a="rest"><span style="font-size:26px">🌿</span><span><b>아무것도 묻지 말고, 그냥 쉬고 갈래요</b><small>숨·소리·눈·말로 마음을 한곳에 모아요</small></span></button>'+
+ '<h3 style="margin-top:4px">지금 마음은 어느 쪽인가요?</h3><div class="btns">';
+ ['good','bad','flat'].forEach(function(s){var t=STATE[s];h+='<button class="b state" data-a="state" data-v="'+s+'"><div class="th">'+scene(t.th,false,2)+'</div><div><b>'+t.label+'</b><small>'+t.sub+'</small></div></button>'});
+ return h+'</div><button class="ghost" data-a="go" data-v="body">말로 고르기 어려우면, 몸으로 고르기</button><button class="ghost" style="margin-top:0" data-a="season">🕯️ 시험 앞둔 나에게 불빛 하나</button><div class="links"><button data-a="go" data-v="about">마음쉼터 소개</button>·<button data-a="give">☕ 쉼터에 차 한 잔</button>·<button data-a="go" data-v="about">의견 보내기</button></div>';};
+
+R.body=function(){var h=hdr(1)+'<h2>지금 몸은 어떤가요?</h2><p class="lead">마음보다 몸이 먼저 알 때가 있어요.</p><div class="btns">';
+ BODY.forEach(function(b,i){h+='<button class="b" data-a="bodypick" data-v="'+i+'">'+b.t+'</button>'});return h+'</div>';};
+
+R.fam=function(){var st=STATE[S.st];var h=hdr(2)+'<h2>'+(S.st==='good'?'좋은 마음,':S.st==='bad'?'힘든 마음,':'덤덤한 마음,')+' 어떤 쪽에 가까워요?</h2><p class="lead">'+st.label+' · 마음과 닮은 풍경을 골라도 돼요.</p><div class="'+(FAM[S.st].length>6?'grid3':'grid3')+'">';
+ FAM[S.st].forEach(function(f){h+='<button class="b fam" data-a="fam" data-v="'+f.k+'"><div class="th">'+scene(f.k,false,2)+'</div><span>'+f.n+'</span></button>'});
+ h+='</div>';if(S.st==='flat')h+='<button class="ghost" data-a="fam" data-v="lake">정말 잘 모르겠어요 → 고요한 풍경으로</button>';return h;};
+
+R.word=function(){var f=fam();var h=hdr(3)+'<h2>'+f.n+' 쪽이군요.<br>가장 가까운 말은?</h2><p class="lead">한두 개 골라도 되고, 건너뛰어도 돼요.</p><div class="chips">';
+ f.w.forEach(function(w){h+='<button class="chip'+((S.words||[]).indexOf(w)>=0?' on':'')+'" data-a="wordt" data-v="'+w+'">'+w+'</button>'});
+ h+='</div>';
+ if(S.st==='bad'){h+='<h3>얼마나 느끼세요?</h3><div class="chips">'+['살짝','꽤','많이'].map(function(t,i){return '<button class="chip'+(S.lv===i+1?' on':'')+'" data-a="lvt" data-v="'+(i+1)+'">'+t+'</button>'}).join('')+'</div>'}
+ h+='<h3>누구·무엇 때문인가요?</h3><div class="chips">'+['사람','일·사물·상황','모르겠음'].map(function(t){return '<button class="chip'+(S.who===t?' on':'')+'" data-a="whot" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>';
+ if(S.who==='사람'&&S.st!=='flat'){
+  h+='<h3>그 사람은?</h3><div class="chips">'+['소중한 사람','불편한 사람'].map(function(t){return '<button class="chip'+(S.rel===t?' on':'')+'" data-a="relt" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>';
+  h+='<h3>지금은?</h3><div class="chips">'+['곁에 있어요','멀어졌어요'].map(function(t){return '<button class="chip'+(S.now===t?' on':'')+'" data-a="nowt" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>';
+ }
+ return h+'<button class="primary" data-a="toSee">풍경 보기</button><button class="ghost" data-a="skipWord">건너뛰고 풍경 보기</button>';};
+
+R.crisis=function(){return hdr()+'<h2>혼자 견디지 않아도 돼요.</h2><p class="lead">지금 이야기할 곳이 필요하세요?<br>24시간 언제든 전화할 수 있어요.</p>'+helpList()+'<button class="primary" data-a="go" data-v="see">풍경 보기로 계속할게요</button>';};
+
+R.see=function(){var f=fam();var w=(S.words||[]).length?' · '+S.words.join(', '):'';
+ return hdr()+'<h2>이 풍경이 오늘 마음과 닮았나요?</h2><div class="scene">'+scene(f.k,false,S.lv,'',S.v)+'</div><p class="cap"><b>'+f.sc+'</b>'+vname()+esc(w)+'</p>'+
+ '<button class="primary" data-a="go" data-v="choose">이 풍경에 머물기</button>'+'<div class="row2"><button class="ghost" data-a="newVar">같은 풍경, 다른 계절</button>'+(S.fam!=='lake'?'<button class="ghost" data-a="otherScene">다른 풍경 보기</button>':'')+'</div>';};
+
+R.choose=function(){var r=rec();var ps=PATHS[S.st||'flat'];var order=Object.keys(ps);if(r&&order.indexOf(r)>=0){order.splice(order.indexOf(r),1);order.unshift(r)}
+ var title={good:'이 좋은 마음, 어떻게 해볼까요?',bad:'이 풍경에서 무엇을 해볼까요?',flat:'덤덤한 지금, 무엇을 해볼까요?'}[S.st||'flat'];
+ var h=hdr()+'<h2>'+title+'</h2><p class="lead">먼저 권하는 길이 있지만, 어느 길이든 괜찮아요.</p><div class="btns">';
+ order.forEach(function(p){h+='<button class="b'+(p===r?' rec':'')+'" data-a="path" data-v="'+p+'">'+ps[p][0]+(p===r?'<span class="tag">추천</span>':'')+'<small>'+ps[p][1]+'</small></button>'});return h+'</div>';};
+
+/* rituals */
+R.burn=function(){return hdr()+'<h2>잠시 내려놓기</h2><p class="lead">마음에 걸린 것을 한 줄 적어보세요.<br>떠올리기만 해도 괜찮아요.</p><div id="pz"><textarea id="tx" maxlength="200" placeholder="예) 그 말이 아직 마음에 남아 있어요"></textarea><p class="hint">적은 글은 이 화면에서만 쓰이고 바로 지워져요. 어디에도 저장하거나 보내지 않아요.</p><button class="primary" data-a="burnIt">불에 보내기 🔥</button><button class="ghost" data-a="burnIt" data-v="empty">적지 않고 그냥 보내기</button></div>';};
+R.candle=function(){var P=S.season?['시험 앞둔 나, 잘하고 있어','긴장해도 괜찮아, 할 만큼 했어']:S.st==='good'?['덕분에 좋았어요','함께여서 고마워요','오늘 하루 고마웠어']:(S.rel==='소중한 사람'||S.fam==='sad')?['오늘도 보고 싶어요','함께해서 고마웠어']:['오늘도 애썼어','천천히 가도 괜찮아'];
+ var h=hdr()+'<h2>'+(S.season?'시험을 앞둔 나에게<br>불빛 하나 켜볼까요?':S.st==='good'?'감사 촛불':'마음에 불 밝히기')+'</h2><p class="lead">불빛에 담을 말을 골라보세요.</p><div class="stage" style="min-height:190px" id="cs">'+candleSvg(false)+'</div><div id="cz"><div class="chips">';
+ P.forEach(function(p){h+='<button class="chip" data-a="light" data-v="'+p+'">'+p+'</button>'});
+ return h+'<button class="chip" data-a="light" data-v="">말없이 불만 켤게요</button></div><input type="text" id="ct" maxlength="40" placeholder="직접 한 줄 적기 (선택)" style="margin-top:12px"><p class="hint">적은 말은 이 화면에서만 보여요. 저장하지 않아요.</p><button class="primary" data-a="lightTyped">불 켜기</button></div>';};
+R.breath=function(){return hdr()+'<h2>숨 고르기</h2><p class="lead">원을 따라 숨이 들어오고 나가는 걸 느껴보세요.<br>내 속도로 쉬어도 괜찮아요.</p><div class="stage"><div class="breath" id="bc"></div><div class="blabel" id="bl">준비되면 시작해요</div><div class="count" id="bn"></div></div><div id="bz"><button class="primary" data-a="breathe">시작</button></div>';};
+R.m0=function(){return hdr()+'<h2>산처럼 바라보기</h2><div class="note warn">폭력·폭언·괴롭힘을 겪고 있다면, 참고 받아들일 일이 아니에요. 안전한 곳으로 이동하고 도움을 청해도 됩니다.</div><p class="lead" style="margin-top:16px">산을 오를 때 힘들어도 산을 원망하지 않아요.<br>세 장의 카드로 한 걸음 물러서 볼게요.</p><button class="primary" data-a="go" data-v="m1">카드 넘기기</button><button class="ghost" data-a="go" data-v="help">도움 연락처 보기</button>';};
+R.m1=function(){var ex=S.who==='일·사물·상황'?'예) "시험 점수가 기대보다 낮았다"':'예) "아직 답이 없다"';return hdr()+'<div class="cardstep fade"><div class="n">1 / 3</div><h2>실제로 있었던 일은 무엇인가요?</h2><p class="lead">해석은 빼고, 있었던 일만 떠올려 보세요.<br>'+ex+'</p><textarea maxlength="150" placeholder="적지 않아도 괜찮아요"></textarea></div><button class="primary" data-a="go" data-v="m2">다음</button>';};
+R.m2=function(){var ex=S.who==='일·사물·상황'?'예) "이번엔 꼭 잘될 줄 알았다"':'예) "많이 힘들었지?"라는 말';return hdr()+'<div class="cardstep fade"><div class="n">2 / 3</div><h2>내가 바랐던 것은 무엇이었나요?</h2><p class="lead">듣고 싶었던 말, 기대했던 모습이 있었나요?<br>'+ex+'</p><textarea maxlength="150" placeholder="적지 않아도 괜찮아요"></textarea></div><button class="primary" data-a="go" data-v="m3">다음</button>';};
+R.m3=function(){var h=hdr()+'<div class="cardstep fade"><div class="n">3 / 3</div><h2>지금 내가 할 수 있는 일은?</h2><p class="lead">상대나 상황은 산처럼 그대로여도, 내 걸음은 내가 고를 수 있어요.</p><div class="btns">';
+ ['시간 두기','내 뜻 말하기','거리 두기','도움 청하기'].forEach(function(t){h+='<button class="b center" data-a="mpick" data-v="'+t+'">'+t+'</button>'});return h+'</div></div>';};
+R.m4=function(){return hdr()+'<div class="note fade say">산은 그대로지만,<br>오를 길은 내가 골랐어요.<br><span style="color:var(--accent)">"'+esc(S.mchoice)+'"</span></div><button class="primary" data-a="go" data-v="realize">계속</button>';};
+/* good-path rituals */
+R.keep=function(){return hdr()+'<h2>오늘 좋았던 일은<br>어디쯤인가요?</h2><p class="lead">재미와 유익, 두 가지로 돌아봐요.</p><div class="mx"><div></div><div class="h">남에게 도움은<br>잘 모르겠어요</div><div class="h">누군가에게<br>도움이 됐어요</div>'+
+ '<div class="h">재미<br>있었어요</div><button data-a="keepPick" data-v="fun">즐거웠지만<br>금방 지나갔어요</button><button class="best" data-a="keepPick" data-v="both">재밌고<br>보람도 있었어요</button>'+
+ '<div class="h">재미는<br>없었어요</div><button data-a="keepPick" data-v="none">그냥<br>지나간 하루</button><button data-a="keepPick" data-v="use">보람은 있는데<br>좀 지루했어요</button></div><div id="kz"></div>';};
+R.share=function(){var h=hdr()+'<h2>힘든 날을 보내는 누군가에게<br>응원 한 줄 보내볼까요?</h2><p class="lead">미리 다듬어 둔 문장 중에서 골라요.</p><div class="btns" id="sz">';
+ CHEERS.forEach(function(c){h+='<button class="b" data-a="sendCheer" data-v="'+c+'">'+c+'</button>'});return h+'</div>';};
+R.stay=function(){later(function(){var z=document.getElementById('yz');if(z)z.innerHTML='<button class="primary fade" data-a="go" data-v="realize">계속</button>'},4000);
+ return hdr()+'<h2>이 좋은 마음에<br>잠깐 머물러요.</h2><p class="lead">무엇이 좋았는지 천천히 떠올려 보세요.</p><div class="scene">'+scene(fam().k,true,2,'',S.v)+'</div>'+ambBar()+'<div id="yz"></div>';};
+/* flat-path rituals */
+R.lake=function(){later(function(){var z=document.getElementById('yz');if(z)z.innerHTML='<button class="primary fade" data-a="go" data-v="realize">계속</button>'},4000);
+ return hdr()+'<h2>잠깐, 여기 머물러요.</h2><p class="lead">아무것도 하지 않아도 돼요.<br>숨이 들어오고 나가는 것만 느껴보세요.</p><div class="scene">'+scene(S.fam==='lake'?'lake':fam().k,false,1,'',S.v)+'</div>'+ambBar()+'<div id="yz"></div>';};
+R.bodyscan=function(){var h=hdr()+'<h2>몸에서 가장 먼저<br>느껴지는 곳은?</h2><p class="lead">한 곳만 골라 10초만 머물러요.</p><div class="grid2" id="bdz">';
+ ['머리','어깨','가슴','배','손발'].forEach(function(t){h+='<button class="b center" data-a="bodyPart" data-v="'+t+'">'+t+'</button>'});return h+'</div>';};
+R.moment=function(){var h=hdr()+'<h2>오늘 기억나는 장면<br>하나를 떠올려 보세요.</h2><p class="lead">아주 작은 것이어도 돼요.</p><div class="chips" id="mz">';
+ ['하늘이나 날씨','먹은 음식','누군가의 말','길에서 본 것','떠오르는 게 없어요'].forEach(function(t){h+='<button class="chip" data-a="momentPick" data-v="'+t+'">'+t+'</button>'});return h+'</div><div id="mz2"></div>';};
+
+/* gather: 마음 모으기 */
+R.gather=function(){var d=S.dur||1;var h=hdr()+'<h2>마음을 한곳에 모아볼까요?</h2><p class="lead">생각이 떠오르면 탓하지 말고 다시 돌아오면 돼요.<br>돌아오는 그 순간이 바로 마음 모으기예요.</p>'+
+ '<div style="font-size:13px;color:var(--soft)">머무를 시간</div><div class="seg">'+[1,3,5].map(function(m){return '<button class="'+(d===m?'on':'')+'" data-a="dur" data-v="'+m+'">'+m+'분</button>'}).join('')+'</div><div class="btns" style="margin-top:12px">';
+ [['g_breath','🌬️','숨으로','몸의 감각을 따라 숨 쉬기'],['g_sound','🔔','소리로','종소리에 맞춰 하나부터 열까지 세기'],['g_eye','🕯️','눈으로','촛불·물결·달 하나에 눈길 두기'],['g_word','💬','말로','좋은 문장을 소리 내어 따라 말하기']].forEach(function(x){
+  h+='<button class="b gcard" data-a="go" data-v="'+x[0]+'"><span class="ic">'+x[1]+'</span><span><b style="font-weight:500">'+x[2]+'</b><small>'+x[3]+'</small></span></button>'});
+ return h+'</div>'+ambBar();};
+R.g_breath=function(){var t=(S.dur||1)*6;return hdr()+'<h2>숨으로 모으기</h2><p class="lead">원을 따라 숨이 들어오고 나가는 걸 몸으로 느껴보세요.<br>내 속도로 쉬어도 괜찮아요.</p><div class="stage"><div class="breath" id="bc"></div><div class="blabel" id="bl">준비되면 시작해요</div><div class="count" id="bn">'+(S.dur||1)+'분 · '+t+'번의 숨</div></div>'+
+ '<div class="amb">들숨 종소리 <button class="'+(S.bell!==false?'on':'')+'" data-a="bellT">'+(S.bell!==false?'켬':'끔')+'</button></div><div id="bz"><button class="primary" data-a="breathe">시작</button></div>';};
+R.breath=R.g_breath;
+R.g_sound=function(){return hdr()+'<h2>소리로 모으기</h2><p class="lead">"똑" 소리에 맞춰 마음속으로 하나부터 열까지 세어요.<br>놓치면 괜찮아요. 다시 하나부터.</p><div class="dark"><div class="bignum" id="sn">·</div><div class="left" id="sl">'+(S.dur||1)+'분 동안 · 열마다 종소리</div></div>'+
+ '<div class="amb">목소리로 함께 세기 <button class="'+(S.voice?'on':'')+'" data-a="voiceT">'+(S.voice?'켬':'끔')+'</button></div><div id="sz2"><button class="primary" data-a="soundGo">시작</button></div><p class="hint">소리가 들리지 않으면 휴대폰 무음 모드와 볼륨을 확인해 주세요.</p>';};
+function eyeObj(k){if(k==='ripple')return '<svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true"><circle cx="100" cy="100" r="5" fill="#cfe0e6"/>'+[0,1.6,3.2].map(function(d){return '<circle class="rp" style="animation-delay:-'+d+'s" cx="100" cy="100" r="70" fill="none" stroke="#9fbfcc" stroke-width="2"/>'}).join('')+'</svg>';
+ if(k==='moon')return '<svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="#f4e9c8" opacity=".12"/><circle class="moon" cx="100" cy="100" r="38" fill="#f4e9c8"/><circle cx="88" cy="92" r="6" fill="#e3d6b0" opacity=".6"/><circle cx="112" cy="112" r="4" fill="#e3d6b0" opacity=".5"/></svg>';
+ return '<div style="transform:scale(1.25)">'+candleSvg(true)+'</div>'}
+R.g_eye=function(){var k=S.eye||'candle';return hdr()+'<h2>눈으로 모으기</h2><p class="lead">눈길을 '+({candle:'불꽃 끝',ripple:'물결 가운데',moon:'달'})[k]+'에 살며시 두세요.<br>생각이 오면 알아차리고, 다시 돌아오면 돼요.</p>'+
+ '<div class="seg">'+[['candle','촛불'],['ripple','물결'],['moon','달']].map(function(x){return '<button class="'+(k===x[0]?'on':'')+'" data-a="eyeT" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ '<div class="dark" style="margin-top:10px">'+eyeObj(k)+'<div class="left" id="el">'+(S.dur||1)+'분</div></div><div id="ez"><button class="primary" data-a="eyeGo">시작</button></div>';};
+var WORDS={
+ bad:['나는 지금 여기에서 숨 쉬고 있다.','힘든 마음도 지나가는 날씨다.','오늘 하루도 애쓴 나에게 고맙다.','내 마음은 내가 다정하게 돌볼 수 있다.','천천히 가도 괜찮다.'],
+ good:['오늘의 좋은 마음에 고맙다.','이 기쁨을 천천히 누려도 괜찮다.','이 마음을 누군가와 나누고 싶다.','좋은 것은 천천히, 오래 머문다.','지금 이 순간에 감사한다.'],
+ flat:['나는 지금 여기에 있다.','숨이 들어오고, 숨이 나간다.','아무것도 하지 않아도 괜찮다.','지금 이 순간으로 충분하다.','내 마음은 고요한 호수 같다.']};
+R.g_word=function(){var L=WORDS[S.st||'flat'];var i=S.wi||0;
+ if(i>=L.length)return hdr()+'<h2>잘 따라 말했어요.</h2><div class="note say">입으로 말한 문장은<br>마음에도 한 번 더 새겨져요.</div><button class="primary" data-a="go" data-v="realize">계속</button>';
+ return hdr()+'<h2>말로 모으기</h2><p class="lead">소리 내어 천천히, 또박또박 따라 말해 보세요.<br>입으로 말하면 마음이 한곳에 모여요.</p><div class="count" style="text-align:center;margin-bottom:8px">'+(i+1)+' / '+L.length+'</div><div class="sent fade">'+L[i]+'</div>'+
+ '<div class="row2"><button class="primary" style="background:#fff;color:var(--ink);border:1px solid var(--line)" data-a="speak">🔈 들려주기</button><button class="primary" data-a="wordNext">따라 말했어요</button></div><p class="hint" style="text-align:center">\'들려주기\'는 휴대폰의 음성 기능을 써요. 안 들리면 눈으로 읽고 따라 말해도 돼요.</p>';};
+
+/* 자율후원 · 소개 */
+function giveCard(){return '<div class="give"><b>마음쉼터가 잠시 쉼이 되었나요?</b><p>후원은 자유예요. 차 한 잔 값이면 쉼터의 불을 계속 켜둘 수 있어요.<br>후원하지 않아도 언제든 와서 쉬어 가세요.</p><div class="amts">'+
+ [[1000,'☕','t1'],[3000,'🍵','t2'],[5000,'🍰','t3'],[10000,'🕯️','t4'],[0,'✍️','t5']].map(function(x){return '<button class="'+x[2]+'" data-a="amt" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+(x[0]?x[0].toLocaleString()+'원':'직접')+'</button>'}).join('')+'</div></div>'}
+function sheet(amt){var won=amt?amt.toLocaleString()+'원':'원하는 금액';var any=CONFIG.kakao||CONFIG.toss||CONFIG.global;
+ function pay(url,name,sub){return url?'<a class="pay" href="'+esc(url)+'" target="_blank" rel="noopener"><span>'+name+'<br><small>'+sub+'</small></span><span>›</span></a>':'<div class="pay" style="opacity:.45"><span>'+name+'<br><small>운영자 계정 연결 전 (시제품)</small></span></div>'}
+ return '<div class="sheetbg" data-a="closeSheet"><div class="sheet" data-a="stop"><h2 style="margin-top:0">'+won+' 후원하기</h2><p class="lead" style="margin-bottom:6px">편한 방법을 고르면 결제 앱이 열려요. '+(amt?'금액 칸에 <b>'+won+'</b>을 넣어 주세요.':'')+'</p>'+
+ pay(CONFIG.kakao,'카카오페이','카카오톡으로 바로 송금')+pay(CONFIG.toss,'토스','토스 앱으로 익명 송금')+pay(CONFIG.global,'해외 카드 · PayPal','Overseas supporters')+
+ '<p class="hint" style="margin-top:12px">후원금은 서버·운영비와 새 풍경·문장을 만드는 데 쓰고, 사용 내역은 소개 페이지에 공개해요. 대가를 약속하지 않는 자율 후원이에요.</p>'+(any?'':'<p class="hint">※ 시제품이라 아직 실제 결제는 연결되지 않았어요.</p>')+
+ '<button class="ghost" data-a="closeSheet">닫기</button></div></div>'}
+R.about=function(){var fb=CONFIG.feedback?'<a class="pay" href="'+esc(CONFIG.feedback)+'" target="_blank" rel="noopener"><span>의견 남기기 (설문)</span><span>›</span></a>':'';
+ return hdr()+'<h2>마음쉼터는</h2><div class="note">지친 사람이 언제든 들러 잠시라도 편하게 쉬고 가는 온라인 쉼터예요. 가입도, 설치도 없고, 이름이나 연락처를 묻지 않아요.<br><br>숨·소리·눈·말로 마음을 한곳에 모으는 짧은 쉼을 드려요. 치료나 진단이 아닌, 일상의 마음 돌봄 공간이에요.</div>'+
+ '<h3>개인정보</h3><p class="lead" style="font-size:14px">적은 글은 이 기기 화면에서만 쓰이고 바로 지워져요. 어디에도 저장하거나 보내지 않아요.</p>'+
+ '<h3>자율 후원</h3><p class="lead" style="font-size:14px">마음쉼터는 자율 후원으로 운영해요. 후원금 사용 내역은 이곳에 공개할 예정이에요.</p><button class="primary" data-a="give">☕ 쉼터에 차 한 잔</button>'+
+ '<h3>의견 보내기</h3><p class="lead" style="font-size:14px">불편했던 점, 좋았던 점을 알려주시면 쉼터를 계속 다듬을게요.</p>'+fb+'<div class="pay"><span>이메일<br><small>'+esc(CONFIG.email)+'</small></span></div>'+
+ '<p class="hint" style="margin-top:16px">운영 · '+esc(CONFIG.operator)+' · '+CONFIG.version+'</p>';};
+
+/* realize */
+R.realize=function(){var f=fam();
+ later(function(){var a=document.querySelector('.scene .after');if(a)a.classList.add('show');var t=document.getElementById('aft');if(t)t.style.opacity=1},1300);
+ return hdr()+'<h2>잠깐 머문 지금,<br>마음은 어떤가요?</h2><div class="scene">'+scene(f.k,false,S.lv,'',S.v)+scene(f.k,true,S.lv,'after',S.v)+'</div><p class="cap" id="aft" style="opacity:0;transition:opacity 2s 1.5s">'+f.af+'</p>'+
+ '<div class="grid2" style="margin-top:16px">'+['조금 가벼워요','그대로예요','더 무거워요','잘 모르겠어요'].map(function(t){return '<button class="b center" data-a="after" data-v="'+t+'">'+t+'</button>'}).join('')+'</div><p class="hint" style="text-align:center;margin-top:10px">그대로여도 괜찮아요. 잠깐 멈춘 것만으로 충분해요.</p>';};
+R.heavy=function(){return hdr()+'<h2>마음이 더 무거워졌군요.</h2><p class="lead">그럴 수 있어요. 혼자 들고 있기 버거울 땐<br>이야기를 들어줄 곳에 기대도 괜찮아요.</p>'+helpList()+'<button class="primary" data-a="go" data-v="take">계속할게요</button>';};
+R.take=function(){var h=hdr()+'<h2>화면을 닫고<br>해볼 일 하나를 골라볼까요?</h2><p class="lead">아주 작은 것이면 돼요.</p><div class="chips">';
+ var L=S.st==='good'?['고마운 사람에게 연락하기','오늘 일 한 줄 적기','누군가 도와주기','물 한 잔 마시기']:['물 한 잔 마시기','창밖 1분 보기','5분 걷기','먼저 안부 묻기','휴대폰 잠시 덮기','일찍 잠자리에 들기'];
+ L.forEach(function(t){h+='<button class="chip" data-a="todo" data-v="'+t+'">'+t+'</button>'});return h+'</div><button class="ghost" data-a="todo" data-v="">그냥 마칠게요</button>';};
+R.end=function(){var f=fam();var st=S.st||'flat';var n=1;try{n=parseInt(localStorage.getItem('mv')||'0',10)+1;localStorage.setItem('mv',String(n))}catch(e){}
+ var piece=PIECES[st][(n-1)%PIECES[st].length];
+ S.cardText='오늘의 마음 풍경 · '+f.sc+'\n'+f.af+(S.todo?'\n오늘 해볼 일: '+S.todo:'')+'\n— 마음쉼터';
+ var cheer=st==='bad'?'<div class="cheer"><small>마음쉼터가 전하는 응원 한 줄</small><div>'+CHEERS[Math.floor(Math.random()*CHEERS.length)]+'</div></div>':'';
+ return hdr()+'<h2>오늘도 잘 쉬어갔어요.</h2><div class="endcard"><div class="scene">'+scene(f.k,true,2,'',S.v)+'</div><div class="body"><div style="font-size:13px;color:var(--soft)">오늘의 마음 풍경</div><div style="font-family:Gowun Batang,serif;font-size:19px;margin:2px 0 6px">'+f.sc+'</div><div style="font-size:14.5px;line-height:1.7">'+f.af+'</div>'+(S.todo?'<div style="margin-top:8px;font-size:14.5px">오늘 해볼 일 · <b style="font-weight:500">'+esc(S.todo)+'</b></div>':'')+'</div></div>'+cheer+
+ '<p class="piece">'+piece+'</p><p class="hint" style="margin-left:15px">마음 한 조각 · '+n+'번째 방문</p><button class="primary" data-a="copy">카드 문구 복사하기</button>'+giveCard()+'<button class="ghost" data-a="home">처음으로</button><div class="links"><button data-a="go" data-v="about">의견 보내기</button></div><p class="hint" style="text-align:center">홈 화면에 추가해 두면 언제든 다시 들를 수 있어요.</p>';};
+function helpList(){return '<div class="help">'+[['109','자살예방상담전화 (24시간)'],['1577-0199','정신건강위기상담전화 (24시간)'],['119','응급 · 구조'],['112','경찰']].map(function(x){return '<a href="tel:'+x[0].replace(/-/g,'')+'"><span>'+x[1]+'</span><b>'+x[0]+'</b></a>'}).join('')+'</div>'}
+R.help=function(){return hdr()+'<h2>한국에서 도움이 필요할 때</h2><p class="lead">누르면 바로 전화가 연결돼요. 번호를 직접 눌러도 됩니다.</p>'+helpList()+'<div class="note" style="font-size:13.5px;color:var(--soft)">마음쉼터는 일상의 쉼을 위한 공간이에요. 전문 상담이나 의료를 대신하지 않아요. 운영 · 나눔네이처(Nanum Nature)</div>';};
+function candleSvg(on){return '<svg viewBox="0 0 120 170" width="120" height="170" aria-hidden="true">'+(on?'<circle cx="60" cy="52" r="40" fill="#ffe7b0" opacity=".45"/><path class="flame" d="M60 22 C70 40 72 52 60 64 C48 52 50 40 60 22Z" fill="#f6a43c"/><path class="flame" d="M60 36 C65 46 66 54 60 60 C54 54 55 46 60 36Z" fill="#ffe08a"/>':'')+'<line x1="60" y1="64" x2="60" y2="74" stroke="#4a3b2c" stroke-width="2"/><rect x="42" y="74" width="36" height="80" rx="4" fill="#f5ecdc" stroke="#e1d2b6"/><ellipse cx="60" cy="156" rx="34" ry="6" fill="#d9c9a8"/></svg>'}
+function render(f){var fn=R[S.cur]||R.home;app.innerHTML='<div'+(f?' class="fade"':'')+'>'+fn()+'</div>'+(S.sheet!=null?sheet(S.sheet):'')}
+
+/* ---------------- actions ---------------- */
+var ACT={
+ go:function(v){go(v)}, back:back, home:home,
+ state:function(v){S.st=v;S.words=[];S.lv=2;S.v=rv();go('fam')},
+ rest:function(){S.st='flat';S.fam='lake';S.lv=1;S.v=rv();go('gather')},
+ dur:function(v){S.dur=+v;render(false)},
+ bellT:function(){S.bell=S.bell===false?true:false;render(false)},
+ voiceT:function(){S.voice=!S.voice;render(false)},
+ eyeT:function(v){S.eye=v;render(false)},
+ amb:function(v){if(v==='off')ambStop();else ambStart(v);render(false)},
+ newVar:function(){var o=S.v;do{S.v=rv()}while(o&&S.v.s===o.s&&S.v.t===o.t);render(false)},
+ give:function(){S.sheet=0;render(false)},
+ amt:function(v){S.sheet=+v;render(false)},
+ closeSheet:function(){S.sheet=null;render(false)},
+ stop:function(){},
+ speak:function(){var L=WORDS[S.st||'flat'];say(L[S.wi||0])},
+ wordNext:function(){hush();S.wi=(S.wi||0)+1;render(true)},
+ soundGo:function(){soundGo()},
+ eyeGo:function(){eyeGo()},
+ season:function(){S.season=1;S.st='good';S.fam='hope';S.lv=2;S.v=rv();go('candle')},
+ bodypick:function(v){var b=BODY[+v];S.st=b.st;S.fam=b.f;S.v=rv();S.words=[];S.lv=2;S.body=b.t;go('word')},
+ fam:function(v){S.fam=v;S.words=[];if(v==='lake'){S.lv=1;go('see')}else go('word')},
+ wordt:function(v){var w=S.words||[];var i=w.indexOf(v);if(i>=0)w.splice(i,1);else{if(w.length>=2)w.shift();w.push(v)}S.words=w;render(false)},
+ lvt:function(v){S.lv=+v;render(false)},
+ whot:function(v){S.who=S.who===v?null:v;if(S.who!=='사람'){S.rel=null;S.now=null}render(false)},
+ relt:function(v){S.rel=v;render(false)}, nowt:function(v){S.now=v;render(false)},
+ toSee:function(){go(isCrisis()?'crisis':'see')},
+ skipWord:function(){S.words=[];go(isCrisis()?'crisis':'see')},
+ otherScene:function(){var L=FAM[S.st];var i=L.map(function(x){return x.k}).indexOf(S.fam);S.fam=L[(i+1)%L.length].k;render(false)},
+ path:function(v){if(v==='gather')S.wi=0;go({mountain:'m0',body:'bodyscan'}[v]||v)},
+ burnIt:function(v){var t=v==='empty'?'':(document.getElementById('tx').value||'').trim();var pz=document.getElementById('pz');pz.innerHTML='<div class="paper" id="pp"></div>';document.getElementById('pp').textContent=t||'(말로 다 하지 못한 마음)';
+  later(function(){document.getElementById('pp').classList.add('burn')},500);
+  later(function(){pz.innerHTML='<div class="note fade say">이 생각은 여기 두고,<br>나는 잠깐 쉬어갈게요.</div><button class="primary fade" data-a="go" data-v="realize">계속</button>'},3200)},
+ light:function(v){lightIt(v)}, lightTyped:function(){lightIt((document.getElementById('ct').value||'').trim())},
+ breathe:function(){breathe()},
+ mpick:function(v){S.mchoice=v;go('m4')},
+ keepPick:function(v){var M={fun:'즐거운 일이었군요. 재미만 있는 기쁨은 금방 식기 쉬워요. 누군가와 나누면 더 오래 남아요.',both:'재미도 있고 보람도 있는 하루였네요. 이런 기쁨이 가장 오래 갑니다.',use:'보람 있는 일을 했군요. 조금 지루했다면 함께하는 사람이나 작은 재미를 더해보세요.',none:'그냥 지나간 하루도 괜찮아요. 내일은 작은 재미 하나, 작은 도움 하나를 더해볼까요?'};
+  document.querySelectorAll('.mx button').forEach(function(b){b.disabled=true;b.style.opacity=b.dataset.v===v?1:.4});
+  document.getElementById('kz').innerHTML='<div class="note fade" style="margin-top:14px">'+M[v]+'</div><p class="piece fade">재미만 있으면 금방 식고, 유익만 있으면 지루해요. 둘이 만나면 오래 갑니다.</p><button class="primary fade" data-a="go" data-v="share">이 좋은 마음 나누기</button><button class="ghost fade" data-a="go" data-v="realize">나누지 않고 계속</button>'},
+ sendCheer:function(v){S.sent=v;try{localStorage.setItem('mc_sent',v)}catch(e){}
+  document.getElementById('sz').innerHTML='<div class="note fade say">"'+esc(v)+'"<br><span style="font-size:14.5px;color:var(--soft)">응원 한 줄을 띄웠어요.<br>좋은 마음은 나눌수록 오래 남아요.</span></div><p class="hint">시제품에서는 실제로 전달되지 않아요. 서비스가 열리면 \'힘들어요\'를 고른 누군가의 마지막 화면에 도착합니다.</p><button class="primary" data-a="go" data-v="realize">계속</button>'},
+ bodyPart:function(v){var M={'머리':'눈을 감고 이마와 미간의 힘을 스르르 풀어보세요.','어깨':'어깨를 귀 쪽으로 끌어올렸다가 툭 내려놓아 보세요. 두 번만.','가슴':'손을 가슴에 얹고 숨이 오르내리는 걸 느껴보세요.','배':'배가 풍선처럼 부풀었다 꺼지게 천천히 숨 쉬어보세요.','손발':'손가락과 발가락을 꼭 쥐었다가 활짝 펴보세요.'};
+  var z=document.getElementById('bdz');z.className='stage';z.innerHTML='<p class="say fade">'+M[v]+'</p><div class="ring" id="rg" style="margin-top:24px">10</div>';var c=10;
+  (function tick(){var g=document.getElementById('rg');if(!g)return;g.textContent=c;if(c===0){g.textContent='✓';z.insertAdjacentHTML('beforeend','<button class="primary fade" data-a="go" data-v="realize" style="width:100%">계속</button>');return}c--;later(tick,1000)})()},
+ momentPick:function(v){document.querySelectorAll('#mz .chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  document.getElementById('mz2').innerHTML='<div class="note fade say" style="margin-top:16px">'+(v==='떠오르는 게 없어요'?'떠오르지 않아도 괜찮아요.<br>지금 이 화면을 오늘의 장면으로 남겨요.':'그 장면을 10초만 다시 떠올려 보세요.<br>거기에도 내 하루가 있었어요.')+'</div><button class="primary fade" data-a="go" data-v="realize">계속</button>'},
+ after:function(v){S.after=v;go(v==='더 무거워요'?'heavy':'take')},
+ todo:function(v){S.todo=v||null;go('end')},
+ copy:function(v,btn){try{navigator.clipboard.writeText(S.cardText).then(function(){btn.textContent='복사했어요'},function(){btn.textContent='복사가 안 됐어요'})}catch(e){btn.textContent='복사가 안 됐어요'}}
+};
+function lightIt(t){document.getElementById('cs').innerHTML=candleSvg(true)+(t?'<p class="blabel" style="margin-top:14px">'+esc(t)+'</p>':'');
+ document.getElementById('cz').innerHTML='<p class="cap fade">불빛이 켜졌어요. 잠시 바라보세요.</p>';
+ later(function(){var z=document.getElementById('cz');if(z)z.innerHTML+='<button class="primary fade" data-a="go" data-v="realize">계속</button>'},2500)}
+function breathe(){var c=0,total=(S.dur||1)*6,CUE=['코끝으로 들어오는 서늘한 공기를 느껴보세요','가슴이 부풀었다 가라앉는 걸 느껴보세요','배가 풍선처럼 부풀고 꺼지는 걸 느껴보세요','숨과 함께 어깨의 힘이 빠져나가요'];document.getElementById('bz').innerHTML='<button class="ghost" data-a="go" data-v="realize">여기까지</button>';
+ function cyc(){var bc=document.getElementById('bc');if(!bc)return;if(c>=total){document.getElementById('bl').textContent='잘 쉬었어요';document.getElementById('bn').textContent='';document.getElementById('bz').innerHTML='<button class="primary fade" data-a="go" data-v="realize">계속</button>';return}
+  c++;document.getElementById('bn').textContent=c+' / '+total+' · '+CUE[(c-1)%CUE.length];bc.className='breath in';document.getElementById('bl').textContent='천천히 들이쉬고…';if(S.bell!==false)bowl();
+  later(function(){var b=document.getElementById('bc');if(!b)return;b.className='breath out';document.getElementById('bl').textContent='길게 내쉬고…'},4000);later(cyc,10000)}
+ cyc()}
+function soundGo(){var total=(S.dur||1)*60,i=0;ac();document.getElementById('sz2').innerHTML='<button class="ghost" data-a="go" data-v="realize">여기까지</button>';
+ (function step(){var n=document.getElementById('sn');if(!n)return;if(i>=total){n.textContent='✓';document.getElementById('sl').textContent='잘 머물렀어요';document.getElementById('sz2').innerHTML='<button class="primary fade" data-a="go" data-v="realize">계속</button>';bowl();return}
+  var k=i%10;n.textContent=KN[k];if(k===9)bowl();else tick();if(S.voice)say(KN[k]);i++;var left=total-i;document.getElementById('sl').textContent='남은 시간 '+Math.floor(left/60)+':'+('0'+left%60).slice(-2);later(step,1000)})()}
+function eyeGo(){var total=(S.dur||1)*60,i=0;document.getElementById('ez').innerHTML='<button class="ghost" data-a="go" data-v="realize">여기까지</button>';document.querySelectorAll('.seg button').forEach(function(b){b.disabled=true});
+ (function step(){var el=document.getElementById('el');if(!el)return;if(i>=total){el.textContent='잘 머물렀어요';document.getElementById('ez').innerHTML='<button class="primary fade" data-a="go" data-v="realize">계속</button>';return}
+  var left=total-i;el.textContent=(i>0&&i%20===0?'생각이 왔다면, 다시 돌아오면 돼요 · ':'')+'남은 시간 '+Math.floor(left/60)+':'+('0'+left%60).slice(-2);i++;later(step,1000)})()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t||t.disabled)return;var f=ACT[t.dataset.a];if(f)f(t.dataset.v,t)});
+home();
+</script>
+</body>
+</html>
